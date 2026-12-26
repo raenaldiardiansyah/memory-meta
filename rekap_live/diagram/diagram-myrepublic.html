@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Draf diagram MyRepublic</title>
+<style>
+@page land { size: A4 landscape; margin: 10mm; }
+@page port { size: A4 portrait; margin: 10mm; }
+body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; color: #222; }
+section { break-after: page; }
+section:last-child { break-after: auto; }
+.land { page: land; }
+.port { page: port; }
+h1 { font-size: 15pt; margin: 0 0 2mm; }
+p.sub { font-size: 9pt; color: #555; margin: 0 0 3mm; }
+svg { display: block; width: 100%; }
+.lbl { font-size: 11px; display: flex; align-items: center; justify-content: center; text-align: center; height: 100%; padding: 2px 6px; box-sizing: border-box; line-height: 1.25; }
+.note { font-size: 11px; color: #555; line-height: 1.35; }
+.alasan h2 { font-size: 12pt; margin: 5mm 0 1mm; }
+.alasan p, .alasan li { font-size: 11pt; line-height: 1.5; margin: 0 0 2mm; }
+</style>
+</head>
+<body>
+
+<section class="port alasan">
+<h1>Alasan pemilihan use case: MyRepublic (by MoraRepublic)</h1>
+<p class="sub">Draf internal tim. Bagian dalam kurung siku wajib diganti dengan data tim yang sebenarnya.</p>
+
+<h2>1. Masalahnya dekat dengan kami</h2>
+<p>[Isi pengalaman tim, misalnya anggota yang memakai internet fiber rumah untuk kuliah daring atau bermain game, dan pernah kesulitan mendapat kejelasan saat koneksi putus.]</p>
+
+<h2>2. Masalahnya jelas dan berdampak ke bisnis</h2>
+<p>Pelanggan MyRepublic adalah gamer, pekerja jarak jauh, dan keluarga yang hampir tidak menoleransi gangguan. Mereka ingin kabar yang cepat dan jelas, bukan antre di call center. Slide use case menyebut dua titik masalah:</p>
+<ul>
+<li><b>Fragmented support.</b> Saat Wi-Fi putus atau lag, pelanggan menghubungi banyak kanal, antre, lalu mengulang troubleshooting dasar.</li>
+<li><b>Silent maintenance.</b> Tidak ada kabar proaktif soal perbaikan jaringan atau teknisi yang terlambat. Pelanggan cemas, berulang kali bertanya, lalu pindah ke ISP lain.</li>
+</ul>
+<p>Keduanya berujung pada pelanggan yang berhenti berlangganan, jadi dampaknya bisa diukur dengan angka seperti churn, jumlah tiket, dan waktu penyelesaian.</p>
+
+<h2>3. Cocok dengan Meta Business Agent di WhatsApp</h2>
+<p>Agen di WhatsApp bisa memandu diagnosis awal, mengenali pelanggan dan lokasinya, mengirim kabar perbaikan dan kedatangan teknisi tanpa ditanya, lalu menyerahkan kasus lengkap ke live agent saat perlu manusia. Pelanggan tidak perlu mengulang cerita, dan tim CS yang jumlahnya terbatas bisa menangani lebih banyak kasus.</p>
+
+<h2>4. Bisa dipakai di luar MyRepublic</h2>
+<p>Pola yang sama berlaku untuk ISP lain dan layanan berlangganan yang punya gangguan dan kunjungan teknisi. Ini mendukung kriteria Market Opportunity (10%).</p>
+
+<h2>5. Tim kami bisa mengerjakannya</h2>
+<p>[Isi latar belakang anggota, misalnya informatika, manajemen, dan komunikasi, sehingga tim bisa menangani integrasi teknis sekaligus customer journey dan strategi adopsi.]</p>
+
+<h2>Isi dokumen ini</h2>
+<ul>
+<li>Halaman 2: draf arsitektur, untuk bagian Technical Feasibility.</li>
+<li>Halaman 3: draf user journey usulan, untuk bagian User Journey Blueprint.</li>
+<li>Lampiran: user journey saat ini. Taruh di appendix proposal, karena format tidak memintanya dan halaman badan proposal terbatas 8-10.</li>
+</ul>
+</section>
+
+<section class="land">
+<h1>Draf arsitektur: Meta Business Agent untuk dukungan purnajual MyRepublic</h1>
+<p class="sub">Asumsi awal tim, belum diverifikasi dengan MyRepublic maupun dokumentasi Meta.</p>
+<svg id="arsitektur" viewBox="0 0 1150 650"></svg>
+</section>
+
+
+<section class="port">
+<h1>User journey usulan: dukungan lewat Meta Business Agent di WhatsApp</h1>
+<p class="sub">Draf alur. Warna menunjukkan siapa yang menangani tiap tahap.</p>
+<svg id="usulan" viewBox="0 0 920 1180"></svg>
+</section>
+
+<section class="port">
+<h1>Lampiran: user journey saat ini: Wi-Fi bermasalah</h1>
+<p class="sub">Disusun dari pain point di slide use case MyRepublic. Belum divalidasi dengan wawancara pelanggan.</p>
+<svg id="sekarang" viewBox="0 0 860 900"></svg>
+</section>
+
+<script>
+const NS = "http://www.w3.org/2000/svg";
+const C = {
+  pel: ["#f5f5f5", "#666666"], meta: ["#dae8fc", "#6c8ebf"], tim: ["#d5e8d4", "#82b366"],
+  mr: ["#ffe6cc", "#d79b00"], ai: ["#dae8fc", "#6c8ebf"], peg: ["#ffe6cc", "#d79b00"],
+  pain: ["#f8cecc", "#b85450"], w: ["#ffffff", "#666666"]
+};
+function el(svg, tag, attrs) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  svg.appendChild(e);
+  return e;
+}
+function text(svg, x, y, w, h, html, extra) {
+  const fo = el(svg, "foreignObject", { x, y, width: w, height: h });
+  const d = document.createElement("div");
+  d.className = "lbl";
+  if (extra) d.style.cssText = extra;
+  d.innerHTML = "<span>" + html + "</span>";
+  fo.appendChild(d);
+}
+function box(svg, x, y, w, h, html, col, shape) {
+  const [fill, stroke] = C[col];
+  if (shape === "ellipse") el(svg, "rect", { x, y, width: w, height: h, rx: h / 2, fill, stroke, "stroke-width": 1.5 });
+  else if (shape === "diamond") el(svg, "polygon", { points: `${x + w / 2},${y} ${x + w},${y + h / 2} ${x + w / 2},${y + h} ${x},${y + h / 2}`, fill, stroke, "stroke-width": 1.5 });
+  else el(svg, "rect", { x, y, width: w, height: h, rx: 8, fill, stroke, "stroke-width": 1.5 });
+  const pad = shape === "diamond" ? w * 0.18 : 0;
+  text(svg, x + pad, y, w - 2 * pad, h, html);
+}
+function lane(svg, x, y, w, h, title, col) {
+  const [fill, stroke] = C[col];
+  el(svg, "rect", { x, y, width: w, height: h, rx: 6, fill: "#ffffff", stroke, "stroke-width": 1.5 });
+  el(svg, "rect", { x, y, width: w, height: 30, rx: 6, fill, stroke, "stroke-width": 1.5 });
+  text(svg, x, y, w, 30, "<b>" + title + "</b>");
+}
+function line(svg, pts, opt = {}) {
+  el(svg, "polyline", {
+    points: pts.map(p => p.join(",")).join(" "), fill: "none", stroke: "#333", "stroke-width": 1.4,
+    "stroke-dasharray": opt.dash ? "6 4" : "none",
+    "marker-end": opt.noEnd ? "none" : "url(#arrow)", "marker-start": opt.both ? "url(#arrowS)" : "none"
+  });
+  if (opt.label) text(svg, opt.lx, opt.ly, opt.lw || 150, opt.lh || 32, opt.label, "font-size:10px;color:#333;background:transparent");
+}
+function defs(svg) {
+  const d = el(svg, "defs", {});
+  for (const [id, orient] of [["arrow", "auto"], ["arrowS", "auto-start-reverse"]]) {
+    const m = document.createElementNS(NS, "marker");
+    for (const [k, v] of Object.entries({ id, viewBox: "0 0 10 10", refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient }))
+      m.setAttribute(k, v);
+    const p = document.createElementNS(NS, "path");
+    p.setAttribute("d", "M0,0 L10,5 L0,10 z");
+    p.setAttribute("fill", "#333");
+    m.appendChild(p);
+    d.appendChild(m);
+  }
+}
+function legend(svg, x, y, items) {
+  items.forEach(([col, name], i) => {
+    const [fill, stroke] = C[col];
+    el(svg, "rect", { x, y: y + i * 24, width: 22, height: 16, rx: 3, fill, stroke });
+    text(svg, x + 26, y + i * 24 - 6, 200, 28, name, "justify-content:flex-start;font-size:11px");
+  });
+}
+
+// Halaman 1: arsitektur
+(() => {
+  const s = document.getElementById("arsitektur"); defs(s);
+  lane(s, 20, 20, 200, 470, "Pelanggan", "pel");
+  lane(s, 270, 20, 240, 470, "Disediakan Meta", "meta");
+  lane(s, 560, 20, 240, 470, "Dibuat tim", "tim");
+  lane(s, 850, 20, 280, 470, "Sistem MyRepublic (perlu dikonfirmasi)", "mr");
+  box(s, 40, 170, 160, 60, "Pelanggan<br>(aplikasi WhatsApp)", "w");
+  box(s, 290, 170, 200, 60, "WhatsApp Business Platform<br>(akun resmi MyRepublic)", "w");
+  box(s, 290, 310, 200, 80, "<b>Meta Business Agent</b><br>diagnosis awal, info status, penjadwalan, serah terima ke CS", "w");
+  box(s, 580, 160, 200, 80, "<b>Lapisan integrasi</b><br>webhook, aturan eskalasi, pengirim notifikasi proaktif", "w");
+  box(s, 580, 310, 200, 100, "<b>Knowledge base</b><br>panduan troubleshooting, info paket, kebijakan; sumber jawaban agar agen tidak mengarang", "w");
+  box(s, 870, 65, 240, 50, "CRM: data pelanggan, paket, alamat", "w");
+  box(s, 870, 145, 240, 50, "Monitoring jaringan dan jadwal maintenance per area", "w");
+  box(s, 870, 225, 240, 50, "Sistem tiket gangguan", "w");
+  box(s, 870, 305, 240, 50, "Penjadwalan dan lokasi teknisi", "w");
+  box(s, 870, 405, 240, 50, "Konsol live agent CS", "w");
+  line(s, [[200, 200], [290, 200]], { both: true, label: "chat", lx: 205, ly: 172, lw: 80 });
+  line(s, [[390, 230], [390, 310]], { both: true });
+  line(s, [[490, 335], [535, 335], [535, 215], [580, 215]], { both: true, label: "panggil data dan aksi", lx: 470, ly: 262, lw: 70, lh: 44 });
+  line(s, [[490, 365], [580, 365]], { label: "cari jawaban", lx: 495, ly: 368, lw: 80 });
+  line(s, [[780, 200], [825, 200], [825, 90]], { noEnd: true });
+  line(s, [[825, 200], [825, 330]], { noEnd: true });
+  for (const y of [90, 170, 250, 330]) line(s, [[825, y], [870, y]]);
+  text(s, 785, 140, 45, 40, "baca dan tulis", "font-size:10px");
+  line(s, [[390, 390], [390, 530], [990, 530], [990, 455]], { dash: true, label: "serah terima ke CS + riwayat chat", lx: 560, ly: 532, lw: 260, lh: 22 });
+  line(s, [[680, 160], [680, 130], [440, 130], [440, 170]], { dash: true, label: "notifikasi proaktif (pesan template)", lx: 450, ly: 100, lw: 230, lh: 28 });
+  const n = document.createElementNS(NS, "foreignObject");
+  n.setAttribute("x", 20); n.setAttribute("y", 565); n.setAttribute("width", 1110); n.setAttribute("height", 80);
+  n.innerHTML = '<div xmlns="http://www.w3.org/1999/xhtml" class="note">Garis putus-putus: alur yang tidak dimulai oleh pelanggan. ' +
+    'Yang harus dicek sebelum masuk proposal: cara Meta Business Agent memanggil sistem luar, API apa saja yang dimiliki MyRepublic, ' +
+    'dan aturan pesan template WhatsApp untuk notifikasi proaktif. Nama sistem di kolom oranye adalah dugaan fungsi, bukan nama produk yang dipakai MyRepublic.</div>';
+  s.appendChild(n);
+})();
+
+// Halaman 2: journey saat ini
+(() => {
+  const s = document.getElementById("sekarang"); defs(s);
+  const x = 200, w = 260, cx = x + w / 2;
+  box(s, x, 20, w, 50, "Wi-Fi mati atau lambat", "pel", "ellipse");
+  box(s, x, 100, w, 60, "Pelanggan menghubungi call center, aplikasi, atau media sosial", "pain");
+  box(s, x, 190, w, 50, "Menunggu antrean CS", "pain");
+  box(s, x, 270, w, 60, "Mengulang troubleshooting dasar di tiap kanal", "pain");
+  box(s, x, 360, w, 50, "Teknisi dijadwalkan", "peg");
+  box(s, x, 440, w, 60, "Tidak ada kabar soal maintenance atau keterlambatan teknisi", "pain");
+  box(s, x, 530, w, 60, "Pelanggan berulang kali menanyakan status", "pain");
+  box(s, x - 10, 620, w + 20, 110, "Masalah selesai dan pelanggan masih puas?", "w", "diamond");
+  box(s, 20, 790, 220, 60, "Masalah selesai, tetapi pengalamannya buruk", "pel", "ellipse");
+  box(s, 420, 790, 240, 60, "Pindah ke ISP lain (churn)", "pain", "ellipse");
+  for (const [a, b] of [[70, 100], [160, 190], [240, 270], [330, 360], [410, 440], [500, 530], [590, 620]]) line(s, [[cx, a], [cx, b]]);
+  line(s, [[x - 10, 675], [130, 675], [130, 790]], { label: "ya", lx: 140, ly: 645, lw: 40, lh: 24 });
+  line(s, [[x + w + 10, 675], [540, 675], [540, 790]], { label: "tidak", lx: 545, ly: 645, lw: 50, lh: 24 });
+  el(s, "path", { d: "M480,100 h20 v230 h-20", fill: "none", stroke: "#b85450", "stroke-width": 1.5 });
+  box(s, 520, 170, 320, 90, "<b>Pain point: fragmented support</b><br>pelanggan menghubungi banyak kanal, antre, dan mengulang troubleshooting dasar", "w");
+  el(s, "path", { d: "M480,440 h20 v150 h-20", fill: "none", stroke: "#b85450", "stroke-width": 1.5 });
+  box(s, 520, 470, 320, 90, "<b>Pain point: silent maintenance</b><br>tidak ada kabar proaktif, memicu kecemasan, follow-up berulang, dan churn", "w");
+  legend(s, 20, 20, [["pel", "Pelanggan"], ["peg", "Pegawai atau teknisi"], ["pain", "Titik masalah"]]);
+})();
+
+// Halaman 3: journey usulan
+(() => {
+  const s = document.getElementById("usulan"); defs(s);
+  const x = 280, w = 240, cx = 400, R = 870;
+  box(s, x, 40, w, 50, "Wi-Fi mati atau lambat", "pel", "ellipse");
+  box(s, x, 120, w, 50, "Pelanggan chat ke WhatsApp MyRepublic", "pel");
+  box(s, x, 200, w, 60, "Agen AI mengenali pelanggan, paket, dan alamat dari CRM", "ai");
+  box(s, x, 290, w, 100, "Ada gangguan atau maintenance di area?", "w", "diamond");
+  box(s, 600, 190, 240, 70, "Notifikasi proaktif ke pelanggan di area terdampak, sebelum mereka bertanya", "ai");
+  box(s, 600, 305, 240, 70, "Agen AI menjelaskan penyebab dan estimasi pulih, lalu mengabari otomatis sampai normal", "ai");
+  box(s, x, 420, w, 60, "Agen AI memandu diagnosis dasar: cek lampu ONT, restart router", "ai");
+  box(s, x, 510, w, 90, "Masalah selesai?", "w", "diamond");
+  box(s, x, 630, w, 50, "Agen AI membuat tiket berisi hasil diagnosis", "ai");
+  box(s, x, 710, w, 90, "Perlu teknisi ke lokasi?", "w", "diamond");
+  box(s, 600, 725, 240, 60, "Tim teknis menangani dari jarak jauh", "peg");
+  box(s, x, 830, w, 60, "Agen AI menawarkan slot jadwal, pelanggan memilih", "ai");
+  box(s, x, 920, w, 60, "Kabar real-time: teknisi berangkat, tiba, atau terlambat", "ai");
+  box(s, x, 1010, w, 50, "Teknisi memperbaiki di lokasi", "peg");
+  box(s, x, 1090, w, 60, "Pelanggan mengonfirmasi selesai dan memberi feedback", "pel", "ellipse");
+  box(s, 20, 440, 200, 80, "Eskalasi ke live agent CS dengan riwayat chat lengkap", "peg");
+  for (const [a, b] of [[90, 120], [170, 200], [260, 290], [980, 1010]]) line(s, [[cx, a], [cx, b]]);
+  line(s, [[cx, 390], [cx, 420]], { label: "tidak", lx: cx + 4, ly: 390, lw: 45, lh: 28 });
+  line(s, [[cx, 480], [cx, 510]]);
+  line(s, [[cx, 600], [cx, 630]], { label: "tidak", lx: cx + 4, ly: 600, lw: 45, lh: 28 });
+  line(s, [[cx, 680], [cx, 710]]);
+  line(s, [[cx, 800], [cx, 830]], { label: "ya", lx: cx + 4, ly: 800, lw: 30, lh: 28 });
+  line(s, [[cx, 890], [cx, 920]]);
+  line(s, [[cx, 1060], [cx, 1090]]);
+  line(s, [[520, 340], [600, 340]], { label: "ya", lx: 535, ly: 312, lw: 40, lh: 26 });
+  line(s, [[720, 260], [720, 305]]);
+  line(s, [[520, 555], [R, 555]], { noEnd: true, label: "ya", lx: 535, ly: 527, lw: 40, lh: 26 });
+  line(s, [[520, 755], [600, 755]], { label: "tidak", lx: 530, ly: 727, lw: 50, lh: 26 });
+  line(s, [[840, 340], [R, 340], [R, 1120], [520, 1120]]);
+  line(s, [[840, 755], [R, 755]], { noEnd: true });
+  line(s, [[x, 230], [120, 230], [120, 440]], { dash: true, label: "pelanggan minta CS atau kasus rumit", lx: 125, ly: 300, lw: 140, lh: 40 });
+  line(s, [[x, 450], [220, 450]], { dash: true });
+  line(s, [[120, 520], [120, 655], [x, 655]], { dash: true, label: "CS lanjut ke tiket bila perlu", lx: 125, ly: 580, lw: 140, lh: 40 });
+  legend(s, 620, 40, [["pel", "Pelanggan"], ["ai", "Meta Business Agent (AI)"], ["peg", "Pegawai CS atau teknisi"]]);
+})();
+</script>
+</body>
+</html>

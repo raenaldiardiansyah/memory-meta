@@ -223,7 +223,7 @@ File: [proposal-gabungan-myrepublic.docx](proposal-gabungan-myrepublic.docx). Is
 - Nama solusi MyRep Pulse, dengan purnajual sebagai inti dan penawaran paket sebagai tambahan.
 - Tiket ditutup hanya setelah koneksi terukur normal **dan** pelanggan mengonfirmasi. Tanpa jawaban, agen mengingatkan setelah 24 dan 72 jam, lalu CS menghubungi. Tidak ada penutupan otomatis.
 - Angka DSSA terbukti: 1.850.787 pelanggan (+102,9%) dan 10.518.757 homepass (+64,1%), slide 19-20 paparan publik DSSA 9 Juni 2026.
-- Rp337,5 juta per bulan ditulis sebagai simulasi. Bila tiket hanya 10.000 dan 40% selesai tanpa CS, nilainya Rp150,5 juta.
+- Nilai bulanan ditulis sebagai simulasi: Rp315 juta (moderat). Bila tiket hanya 10.000 dan 40% selesai tanpa CS, nilainya Rp128 juta. Angka lama Rp337,5 juta dan Rp150,5 juta masih menghitung penawaran paket.
 
 **Dibuang dari draf MyRep Pulse karena tidak terbukti atau tidak cocok dengan sumbernya:** target 3,5 juta pelanggan, WhatsApp 90,8%-92,7%, balik modal 2-4 bulan, angka teknis Meta (1.000 permintaan per jam, batas 15 detik), klaim produktivitas pemula 34-35% (diganti rata-rata 15% dari abstraknya), dan jurnal Ahn dkk. (abstraknya tidak bisa dibaca).
 
@@ -234,5 +234,11 @@ File: [proposal-gabungan-myrepublic.docx](proposal-gabungan-myrepublic.docx). Is
 - Diagram arsitektur digambar ulang, termasuk katalog dan payment gateway. Persona petugas CS dan perjalanan Ibu Dina ditambahkan.
 - Tabel integrasi dipindah ke Lampiran B1 agar isi tetap 10 halaman.
 - Perlu dicek tim: artikel Jakarta Post tentang MAIRA hanya terbaca dari cuplikan pencarian, tahun terbit artikel ADIS disimpulkan dari alamat gambarnya, dan fitur aplikasi MyRep belum bisa dibaca.
+
+**Pembagian fitur, keputusan 26 Des 2026:**
+- Fitur utama: Kabar proaktif, Diagnosis otomatis, Pengawalan teknisi, dan Selesai terverifikasi (andalan).
+- Fitur pendukung: Serah terima ke CS dan Panduan Wi-Fi rumah.
+- Pengembangan lanjutan, bukan fokus: tautan pembayaran, penilaian setelah pulih, penawaran paket, dan SMS cadangan.
+- Akibatnya, penawaran paket (Rp22,5 juta) keluar dari simulasi, dan kepuasan pada pilot diukur dengan survei singkat.
 
 **Yang harus diisi tim (ditandai kuning):** identitas tim, hasil wawancara di Bab 4 dan Lampiran D, serta peran anggota di Lampiran C. Tulis ulang teksnya dengan kata-kata tim sebelum dikirim.
